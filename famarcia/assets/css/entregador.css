@@ -1,0 +1,266 @@
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Topbar ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #007bff;
+  color: white;
+  padding: 14px 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+.brand strong {
+  font-size: 18px;
+}
+
+.brand small {
+  display: block;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill {
+  background: #28a745;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.btn.ghost {
+  background: white;
+  color: #007bff;
+  border: 1px solid #ffffff;
+}
+
+.btn.ghost:hover {
+  background: #e9f3ff;
+}
+
+.btn.primary {
+  background: #dc3545;
+  color: white;
+}
+
+.btn.primary:hover {
+  background: #c82333;
+}
+
+/* ===== Layout ===== */
+.layout {
+  display: flex;
+  padding: 20px;
+}
+
+.sidebar {
+  width: 380px;
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== Busca ===== */
+.search input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 18px;
+  font-size: 14px;
+  transition: border 0.2s;
+}
+
+.search input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* ===== Pedidos ===== */
+.orders {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-card {
+  background: #f9fafc;
+  border: 1px solid #eee;
+  padding: 14px;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-title {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.muted {
+  font-size: 13px;
+  color: #666;
+}
+
+.order-meta {
+  font-size: 14px;
+  margin-top: 6px;
+  color: #444;
+}
+
+/* ===== Badges ===== */
+.badge {
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.badge.pending {
+  background: #007bff;
+  color: #ffffff;
+}
+
+.badge.available {
+  background: #007bff;
+  color: #ffffff;
+}
+
+.badge.onroute {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* ===== Filtros ===== */
+.quick-filters {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 7px 12px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background: #f8f9fa;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.chip:hover {
+  background: #e2e6ea;
+}
+
+.chip.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* ===== Dicas ===== */
+.help {
+  margin-top: 20px;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* ===== Layout ===== */
+.layout {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Sidebar mais larga */
+.sidebar {
+  width: 600px;         /* antes era 380px */
+  max-width: 90%;       /* responsivo */
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Pedidos com mais respiro */
+.orders {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;            /* mais espaçamento entre cards */
+}
+
+.order-card {
+  background: #f9fafc;
+  border: 1px solid #eee;
+  padding: 18px;        /* aumentei padding */
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.order-title {
+  font-size: 16px;      /* fonte maior */
+}
+
+.order-meta {
+  font-size: 15px;      /* mais legível */
+}

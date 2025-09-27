@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmácia Digital - Sua Saúde Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/produtos.css">
+    <link rel="stylesheet" href="assets/css/carrinho.css">
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-clinic-medical"></i>
+                Farmácia Digital
+            </div>
+            <ul class="menu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#medicamentos">Medicamentos</a></li>
+                <li><a href="#receita">Enviar Receita</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li id="btn-login"><button onclick="toggleLogin()" class="btn">Entrar</button></li>
+                <li>
+                    <div class="carrinho-icone" onclick="toggleMiniCarrinho()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="carrinho-quantidade" id="carrinho-quantidade">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Bem-vindo à Farmácia Digital</h1>
+                <p>Sua farmácia online 24 horas por dia. Encontre medicamentos, vitaminas e produtos de saúde com a comodidade de receber em casa.</p>
+                <div class="hero-buttons">
+                    <a href="medicamentos.html" class="btn btn-large">
+                        <i class="fas fa-pills"></i>
+                        Ver Medicamentos
+                    </a>
+                    <a href="receita.html" class="btn btn-large btn-outline">
+                        <i class="fas fa-prescription"></i>
+                        Enviar Receita
+                    </a>
+
+                    <a href="entregador.html" class="btn btn-large" style="background: #0011ff; color: #fff; border: none; margin-left: 10px;">
+                        <i class="fas fa-motorcycle"></i>
+                        Área do Motoboy
+                    </a>
+                </div>
+            </div>
+
+            <div class="featured-categories">
+                <h2>Categorias em Destaque</h2>
+                <div class="category-grid">
+                    <a href="medicamentos.html?categoria=analgesicos" class="category-card">
+                        <i class="fas fa-tablets"></i>
+                        <h3>Analgésicos</h3>
+                        <p>Alívio para dores</p>
+                    </a>
+                    <a href="medicamentos.html?categoria=antibioticos" class="category-card">
+                        <i class="fas fa-capsules"></i>
+                        <h3>Antibióticos</h3>
+                        <p>Com receita médica</p>
+                    </a>
+                    <a href="medicamentos.html?categoria=vitaminas" class="category-card">
+                        <i class="fas fa-apple-alt"></i>
+                        <h3>Vitaminas</h3>
+                        <p>Suplementação diária</p>
+                    </a>
+                    <a href="medicamentos.html?categoria=controlados" class="category-card">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                        <h3>Controlados</h3>
+                        <p>Medicamentos especiais</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+            <div class="services-section">
+                <h2>Nossos Serviços</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-truck"></i>
+                        <h3>Entrega Rápida</h3>
+                        <p>Entregamos em toda a cidade</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-headset"></i>
+                        <h3>Atendimento 24h</h3>
+                        <p>Suporte sempre disponível</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Compra Segura</h3>
+                        <p>Pagamento protegido</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-percentage"></i>
+                        <h3>Melhor Preço</h3>
+                        <p>Preços competitivos</p>
+                    </div>
+  </div>
+</div>
+
+                </div>
+            </div>
+        </section>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="pesquisa" placeholder="Busque por nome do medicamento ou sintoma..." onkeyup="pesquisarMedicamentos()">
+                    <button class="search-button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-filters">
+                    <button class="filter-btn active" data-filter="todos">Todos</button>
+                    <button class="filter-btn" data-filter="analgesicos">Analgésicos</button>
+                    <button class="filter-btn" data-filter="antibioticos">Antibióticos</button>
+                    <button class="filter-btn" data-filter="vitaminas">Vitaminas</button>
+                    <button class="filter-btn" data-filter="controlados">Controlados</button>
+                </div>
+            </div>
+        </section>
+
+        <style>
+            .search-container {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            .search-box {
+                display: flex;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .search-box input {
+                flex: 1;
+                padding: 1rem;
+                border: 2px solid rgba(0, 123, 255, 0.2);
+                border-radius: 8px;
+                font-size: 1rem;
+                transition: all 0.3s;
+            }
+
+            .search-box input:focus {
+                border-color: var(--primary-color);
+                outline: none;
+                box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+            }
+
+            .search-button {
+                background: var(--gradient-primary);
+                color: white;
+                border: none;
+                padding: 0 1.5rem;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .search-button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+            }
+
+            .search-filters {
+                display: flex;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .filter-btn {
+                background: var(--white);
+                border: 2px solid rgba(0, 123, 255, 0.2);
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .filter-btn:hover,
+            .filter-btn.active {
+                background: var(--primary-color);
+                color: var(--white);
+                border-color: var(--primary-color);
+            }
+
+            .produto-descricao {
+                background: rgba(0, 123, 255, 0.05);
+                padding: 1rem;
+                border-radius: 8px;
+                margin: 1rem 0;
+                font-size: 0.9rem;
+                color: #666;
+            }
+
+            .produto-categoria {
+                display: inline-block;
+                padding: 0.3rem 0.8rem;
+                background: rgba(0, 123, 255, 0.1);
+                color: var(--primary-color);
+                border-radius: 20px;
+                font-size: 0.8rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .produto-detalhes {
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(0, 123, 255, 0.1);
+            }
+
+            .produto-detalhes strong {
+                color: var(--primary-color);
+            }
+
+            .sem-resultados {
+                width: 100%;
+                padding: 2rem;
+                text-align: center;
+                animation: fadeIn 0.5s ease;
+            }
+
+            .mensagem-busca {
+                background: var(--white);
+                padding: 2rem;
+                border-radius: 12px;
+                box-shadow: 0 4px 15px rgba(0, 123, 255, 0.1);
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .mensagem-busca i {
+                font-size: 3rem;
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+            }
+
+            .mensagem-busca h3 {
+                color: var(--text-color);
+                margin-bottom: 1rem;
+            }
+
+            .mensagem-busca ul {
+                list-style: none;
+                padding: 0;
+                margin-top: 1rem;
+            }
+
+            .mensagem-busca li {
+                color: var(--primary-color);
+                padding: 0.3rem 0;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @keyframes addToCart {
+                0% {
+                    transform: translateY(0);
+                }
+                20% {
+                    transform: translateY(-10px) scale(1.02);
+                }
+                40% {
+                    transform: translateY(0) scale(1);
+                }
+                60% {
+                    transform: translateY(-5px);
+                }
+                80% {
+                    transform: translateY(0);
+                }
+                100% {
+                    transform: translateY(0);
+                }
+            }
+
+            .produto.adicionando-ao-carrinho {
+                animation: addToCart 0.7s ease-in-out;
+            }
+
+            .btn-cart {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .btn-cart:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+            }
+
+            .btn-cart:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+            }
+
+            .btn-cart:active:not(:disabled) {
+                transform: translateY(0) scale(0.95);
+            }
+        </style>
+
+        <section id="medicamentos" class="produtos">
+            <article class="produto" data-categoria="analgesicos" data-nome="Dipirona" data-sintomas="dor,febre,dor de cabeça,enxaqueca">
+                <div class="produto-imagem-container">
+                    <img src="assets/images/produtos/dipirona.png" alt="Dipirona">
+                </div>
+                <h3>Dipirona 500mg</h3>
+                <span class="produto-categoria">Analgésico</span>
+                <div class="produto-descricao">
+                    Indicado para alívio da dor e febre. Eficaz no tratamento de dores de cabeça, 
+                    dores musculares, dores de dente e outras condições dolorosas.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido a cada 6 horas</p>
+                    <p><strong>Contraindicações:</strong> Alergia ao medicamento</p>
+                </div>
+                <p class="estoque">Em estoque: 50 unidades</p>
+                <p class="preco">R$ 5,99</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('dipirona', 'Dipirona 500mg', 5.99)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="antibioticos" data-nome="Amoxicilina" data-sintomas="infecção,garganta,pneumonia">
+                <img src="https://www.drogariaminasbrasil.com.br/media/product/b05/amoxicilina-500mg-com-21-capsulas-prati-donaduzzi-05f.jpg" alt="Amoxicilina">
+                <h3>Amoxicilina 500mg</h3>
+                <span class="produto-categoria">Antibiótico</span>
+                <div class="produto-descricao">
+                    Antibiótico de amplo espectro, eficaz contra diversas infecções bacterianas. 
+                    Comum no tratamento de infecções respiratórias, sinusite, otite e infecções urinárias.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido a cada 8 horas</p>
+                    <p><strong>Contraindicações:</strong> Alergia a penicilinas</p>
+                </div>
+                <p class="receita-aviso"><i class="fas fa-prescription"></i> Necessita Receita Médica</p>
+                <p class="estoque">Em estoque: 30 unidades</p>
+                <p class="preco">R$ 45,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('amoxicilina', 'Amoxicilina 500mg', 45.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="protector-gastrico" data-nome="Omeprazol" data-sintomas="azia,gastrite,refluxo,dor estômago">
+                <img src="https://www.drogariaminasbrasil.com.br/media/product/df4/omeprazol-20mg-com-56-capsulas-medley-7a0.jpg" alt="Omeprazol">
+                <h3>Omeprazol 20mg</h3>
+                <span class="produto-categoria">Protetor Gástrico</span>
+                <div class="produto-descricao">
+                    Indicado para tratamento de úlcera, gastrite e refluxo gastroesofágico. 
+                    Reduz a produção de ácido no estômago, aliviando sintomas de queimação e dor.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 cápsula antes do café da manhã</p>
+                    <p><strong>Contraindicações:</strong> Gravidez e amamentação</p>
+                </div>
+                <p class="estoque">Em estoque: 75 unidades</p>
+                <p class="preco">R$ 15,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('omeprazol', 'Omeprazol 20mg', 15.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="analgesicos" data-nome="Paracetamol" data-sintomas="dor,febre,dor de cabeça,gripe">
+                <div class="produto-imagem-container">
+                    <img src="https://www.drogariaminasbrasil.com.br/media/product/9e8/paracetamol-750mg-com-20-comprimidos-ems-981.jpg" alt="Paracetamol">
+                </div>
+                <h3>Paracetamol 750mg</h3>
+                <span class="produto-categoria">Analgésico e Antitérmico</span>
+                <div class="produto-descricao">
+                    Medicamento para alívio da dor e redução da febre. Efetivo para dores de cabeça, 
+                    dores musculares e estados gripais. Mais suave para o estômago que outros analgésicos.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido a cada 6 horas</p>
+                    <p><strong>Contraindicações:</strong> Doença hepática grave</p>
+                </div>
+                <p class="estoque">Em estoque: 100 unidades</p>
+                <p class="preco">R$ 8,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('paracetamol', 'Paracetamol 750mg', 8.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="antialergicos" data-nome="Loratadina" data-sintomas="alergia,coriza,espirro,coceira">
+                <div class="produto-imagem-container">
+                    <img src="https://www.drogariaminasbrasil.com.br/media/product/912/loratadina-10mg-com-12-comprimidos-cimed-05f.jpg" alt="Loratadina">
+                </div>
+                <h3>Loratadina 10mg</h3>
+                <span class="produto-categoria">Antialérgico</span>
+                <div class="produto-descricao">
+                    Antialérgico que alivia sintomas como espirros, coceira, coriza e congestionamento nasal. 
+                    Não causa sonolência como outros antialérgicos tradicionais.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido ao dia</p>
+                    <p><strong>Contraindicações:</strong> Doença hepática grave</p>
+                </div>
+                <p class="estoque">Em estoque: 45 unidades</p>
+                <p class="preco">R$ 12,50</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('loratadina', 'Loratadina 10mg', 12.50)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="anti-inflamatorios" data-nome="Ibuprofeno" data-sintomas="dor,inflamação,febre,dor muscular">
+                <div class="produto-imagem-container">
+                    <img src="https://www.drogariaminasbrasil.com.br/media/product/832/ibuprofeno-600mg-com-20-comprimidos-prati-donaduzzi-d80.jpg" alt="Ibuprofeno">
+                </div>
+                <h3>Ibuprofeno 600mg</h3>
+                <span class="produto-categoria">Anti-inflamatório</span>
+                <div class="produto-descricao">
+                    Anti-inflamatório não esteroidal eficaz no tratamento de dores e inflamações. 
+                    Indicado para dores musculares, articulares e menstruais.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido a cada 8 horas</p>
+                    <p><strong>Contraindicações:</strong> Úlcera gástrica, problemas cardíacos</p>
+                </div>
+                <p class="estoque">Em estoque: 60 unidades</p>
+                <p class="preco">R$ 18,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('ibuprofeno', 'Ibuprofeno 600mg', 18.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="vitaminas" data-nome="Vitamina C" data-sintomas="imunidade,antioxidante,gripe">
+                <div class="produto-imagem-container">
+                    <img src="https://www.drogariaminasbrasil.com.br/media/product/62e/vitamina-c-1g-com-10-comprimidos-efervescentes-cimed-9ae.jpg" alt="Vitamina C">
+                </div>
+                <h3>Vitamina C 1000mg</h3>
+                <span class="produto-categoria">Suplemento Vitamínico</span>
+                <div class="produto-descricao">
+                    Fortalece o sistema imunológico e age como antioxidante. 
+                    Auxilia na absorção de ferro e na formação do colágeno.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido ao dia</p>
+                    <p><strong>Benefícios:</strong> Imunidade, pele, antioxidante</p>
+                </div>
+                <p class="estoque">Em estoque: 80 unidades</p>
+                <p class="preco">R$ 25,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('vitc', 'Vitamina C 1000mg', 25.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto">
+                <img src="https://via.placeholder.com/200" alt="Dexametasona">
+                <h3>Dexametasona 4mg</h3>
+                <p>Anti-inflamatório Corticoide</p>
+                <p class="receita-aviso"><i class="fas fa-prescription"></i> Necessita Receita Médica</p>
+                <p class="estoque">Em estoque: 40 unidades</p>
+                <p class="preco">R$ 32,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('dexametasona', 'Dexametasona 4mg', 32.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="vitaminas" data-nome="Complexo B" data-sintomas="energia,disposição,sistema nervoso">
+                <div class="produto-imagem-container">
+                    <img src="https://www.drogariaminasbrasil.com.br/media/product/857/complexo-b-com-50-drageas-nestrovit-174.jpg" alt="Complexo B">
+                </div>
+                <h3>Complexo B</h3>
+                <span class="produto-categoria">Suplemento Vitamínico</span>
+                <div class="produto-descricao">
+                    Conjunto de vitaminas do complexo B essenciais para o metabolismo energético 
+                    e saúde do sistema nervoso. Ajuda a combater o cansaço e estresse.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido ao dia</p>
+                    <p><strong>Benefícios:</strong> Energia, sistema nervoso, metabolismo</p>
+                </div>
+                <p class="estoque">Em estoque: 65 unidades</p>
+                <p class="preco">R$ 15,50</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('complexob', 'Complexo B', 15.50)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="controlados" data-nome="Fluoxetina" data-sintomas="depressão,ansiedade">
+                <img src="https://via.placeholder.com/200" alt="Fluoxetina">
+                <h3>Fluoxetina 20mg</h3>
+                <span class="produto-categoria">Antidepressivo</span>
+                <div class="produto-descricao">
+                    Antidepressivo da classe dos Inibidores Seletivos da Recaptação de Serotonina (ISRS). 
+                    Indicado para tratamento da depressão e transtorno obsessivo-compulsivo.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 cápsula pela manhã</p>
+                    <p><strong>Contraindicações:</strong> Gravidez, amamentação, uso de IMAO</p>
+                </div>
+                <p class="receita-aviso"><i class="fas fa-prescription"></i> Necessita Receita Médica</p>
+                <p class="estoque">Em estoque: 35 unidades</p>
+                <p class="preco">R$ 39,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('fluoxetina', 'Fluoxetina 20mg', 39.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="vitaminas" data-nome="Vitamina D" data-sintomas="imunidade,ossos,disposição">
+                <div class="produto-imagem-container">
+                    <img src="https://www.drogariaminasbrasil.com.br/media/product/31e/vitamina-d-7000ui-com-8-comprimidos-revestidos-mantecorp-farmasa-8c4.jpg" alt="Vitamina D">
+                </div>
+                <h3>Vitamina D 7000UI</h3>
+                <span class="produto-categoria">Suplemento Vitamínico</span>
+                <div class="produto-descricao">
+                    Essencial para absorção de cálcio e saúde dos ossos. Importante para o sistema 
+                    imunológico e humor. Ajuda a prevenir deficiência de vitamina D.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 cápsula por semana</p>
+                    <p><strong>Benefícios:</strong> Ossos, imunidade, disposição</p>
+                </div>
+                <p class="estoque">Em estoque: 90 unidades</p>
+                <p class="preco">R$ 45,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('vitd', 'Vitamina D 7000UI', 45.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+
+            <article class="produto" data-categoria="controlados" data-nome="Sertralina" data-sintomas="depressão,ansiedade,pânico">
+                <img src="https://via.placeholder.com/200" alt="Sertralina">
+                <h3>Sertralina 50mg</h3>
+                <span class="produto-categoria">Antidepressivo</span>
+                <div class="produto-descricao">
+                    Antidepressivo ISRS indicado para depressão, transtorno do pânico e ansiedade social. 
+                    Apresenta menor interação com outros medicamentos comparado a outros antidepressivos.
+                </div>
+                <div class="produto-detalhes">
+                    <p><strong>Dosagem:</strong> 1 comprimido pela manhã</p>
+                    <p><strong>Contraindicações:</strong> Uso de IMAO, gravidez</p>
+                </div>
+                <p class="receita-aviso"><i class="fas fa-prescription"></i> Necessita Receita Médica</p>
+                <p class="estoque">Em estoque: 25 unidades</p>
+                <p class="preco">R$ 42,90</p>
+                <button class="btn btn-cart" onclick="adicionarAoCarrinho('sertralina', 'Sertralina 50mg', 42.90)">
+                    <i class="fas fa-cart-plus"></i>
+                    Adicionar ao Carrinho
+                </button>
+            </article>
+        </section>
+
+        <section id="receita" class="upload-receita">
+            <h2>Enviar Receita Médica</h2>
+            <form class="upload-form">
+                <div class="form-group">
+                    <label for="nome">Nome completo:</label>
+                    <input type="text" id="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="receita">Anexar Receita (PDF ou Imagem):</label>
+                    <input type="file" id="receita" accept=".pdf,.jpg,.jpeg,.png" required>
+                </div>
+                <div class="form-group">
+                    <label for="assinatura">Assinatura Digital (opcional):</label>
+                    <input type="file" id="assinatura" accept=".jpg,.jpeg,.png">
+                </div>
+                <button type="submit" class="btn">Enviar Receita</button>
+            </form>
+        </section>
+
+        <section id="contato" style="margin-top: 3rem; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">Entre em Contato</h2>
+            <p><strong>Telefone:</strong> (11) 1234-5678</p>
+            <p><strong>WhatsApp:</strong> (11) 98765-4321</p>
+            <p><strong>Email:</strong> contato@farmaciadigital.com</p>
+            <p><strong>Horário de Atendimento:</strong> Segunda a Domingo, 24 horas</p>
+            <p><strong>Endereço:</strong> Av. Principal, 1000 - Centro</p>
+        </section>
+    </main>
+
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 1rem;">
+            <p>&copy; 2025 Farmácia Digital. Todos os direitos reservados.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                Farmácia Digital - CNPJ: 00.000.000/0001-00<br>
+                Autorização de Funcionamento: 1.23.456-7
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal de Login -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="toggleLogin()">&times;</button>
+            <h2 style="margin-bottom: 1.5rem;">Entrar</h2>
+            <form onsubmit="fazerLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">E-mail:</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-senha">Senha:</label>
+                    <input type="password" id="login-senha" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Entrar</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    <a href="#" style="color: var(--primary-color);">Esqueceu sua senha?</a>
+                </p>
+                <p style="text-align: center; margin-top: 0.5rem;">
+                    Não tem uma conta? <a href="registro.html" style="color: var(--primary-color);">Cadastre-se</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mini Carrinho -->
+    <div id="mini-carrinho" class="mini-carrinho">
+        <div class="mini-carrinho-header">
+            <h3>Seu Carrinho</h3>
+        </div>
+        <div class="mini-carrinho-lista" id="lista-carrinho">
+            <!-- Items do carrinho serão inseridos aqui via JavaScript -->
+        </div>
+        <div class="mini-carrinho-footer">
+            <p id="total-carrinho">Total: R$ 0,00</p>
+            <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="togglePaymentModal()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Modal de Pagamento -->
+<div id="payment-modal" class="payment-modal">
+  <div class="payment-content">
+    <button class="payment-close" onclick="togglePaymentModal()">&times;</button>
+    
+    <div class="payment-header">
+      <h2>Checkout</h2>
+      <p>Escolha sua forma de pagamento segura</p>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="payment-progress">
+      <span class="active">Carrinho</span>
+      <span class="active">Pagamento</span>
+      <span>Confirmação</span>
+    </div>
+
+    <!-- Métodos -->
+    <div class="payment-methods">
+      <button class="payment-method" data-method="credit" onclick="selecionarMetodoPagamento('credit')">
+        <i class="fas fa-credit-card"></i>
+        <span>Cartão de Crédito</span>
+      </button>
+      <button class="payment-method" data-method="pix" onclick="selecionarMetodoPagamento('pix')">
+        <i class="fas fa-qrcode"></i>
+        <span>PIX</span>
+      </button>
+      <button class="payment-method" data-method="boleto" onclick="selecionarMetodoPagamento('boleto')">
+        <i class="fas fa-barcode"></i>
+        <span>Boleto Bancário</span>
+      </button>
+    </div>
+
+    <!-- Cartão -->
+    <div id="credit-details" class="payment-details hidden">
+      <form onsubmit="finalizarCompra(event)">
+        <div class="form-group">
+          <label>Número do Cartão</label>
+          <input type="text" placeholder="**** **** **** 1234" maxlength="19" required>
+          <img src="assets/images/visa-master.png" class="card-brands" alt="Visa Mastercard">
+        </div>
+
+        <div class="card-grid">
+          <div class="form-group">
+            <label>Validade</label>
+            <input type="text" placeholder="MM/AA" maxlength="5" required>
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" placeholder="123" maxlength="3" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Nome no Cartão</label>
+          <input type="text" placeholder="Como está no cartão" required>
+        </div>
+
+        <button type="submit" class="btn btn-confirm">Confirmar Pagamento</button>
+        <p class="secure-note"><i class="fas fa-lock"></i> Pagamento 100% seguro</p>
+      </form>
+    </div>
+
+    <!-- PIX -->
+    <div id="pix-details" class="payment-details hidden">
+      <p>Escaneie o QR Code para pagar via PIX:</p>
+      <img src="assets/images/qrcode-pix.png" alt="QR Code PIX" class="pix-qrcode">
+      <button class="btn btn-confirm">Já paguei</button>
+    </div>
+
+    <!-- Boleto -->
+    <div id="boleto-details" class="payment-details hidden">
+      <p>Geramos seu boleto. Você pode pagar em qualquer banco ou app:</p>
+      <button class="btn btn-confirm">Gerar Boleto</button>
+    </div>
+  </div>
+</div>      
+
+
+
+    <!-- Mensagens -->
+    <div id="mensagem" class="mensagem"></div>
+</body>
+</html>

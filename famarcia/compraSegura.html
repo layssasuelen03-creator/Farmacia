@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega Rápida - Farmácia Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/produtos.css">
+    <link rel="stylesheet" href="assets/css/carrinho.css">
+    <link rel="stylesheet" href="assets/css/payment.css">
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+    
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-clinic-medical"></i>
+                Farmácia Digital
+            </div>
+            <ul class="menu">
+                <li><a href="index.html#inicio">Início</a></li>
+                <li><a href="index.html#medicamentos">Medicamentos</a></li>
+                <li><a href="index.html#receita">Enviar Receita</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+                <li id="btn-login"><button onclick="toggleLogin()" class="btn">Entrar</button></li>
+                <li>
+                    <div class="carrinho-icone" onclick="toggleMiniCarrinho()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="carrinho-quantidade" id="carrinho-quantidade">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+    
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Bem-vindo à Farmácia Digital</h1>
+                <p>Sua farmácia online 24 horas por dia. Encontre medicamentos, vitaminas e produtos de saúde com a comodidade de receber em casa.</p>
+                <div class="hero-buttons">
+                    <a href="medicamentos.html" class="btn btn-large">
+                        <i class="fas fa-pills"></i>
+                        Ver Medicamentos
+                    </a>
+                    <a href="receita.html" class="btn btn-large btn-outline">
+                        <i class="fas fa-prescription"></i>
+                        Enviar Receita
+                    </a>
+
+                    <a href="entregador.html" class="btn btn-large" style="background: #0011ff; color: #fff; border: none; margin-left: 10px;">
+                        <i class="fas fa-motorcycle"></i>
+                        Área do Motoboy
+                    </a>
+                </div>
+            </div>
+
+            <div class="featured-categories">
+                <h2>Categorias em Destaque</h2>
+                <div class="category-grid">
+                    <a href="medicamentos.html?categoria=analgesicos" class="category-card">
+                        <i class="fas fa-tablets"></i>
+                        <h3>Analgésicos</h3>
+                        <p>Alívio para dores</p>
+                    </a>
+                    <a href="medicamentos.html?categoria=antibioticos" class="category-card">
+                        <i class="fas fa-capsules"></i>
+                        <h3>Antibióticos</h3>
+                        <p>Com receita médica</p>
+                    </a>
+                    <a href="medicamentos.html?categoria=vitaminas" class="category-card">
+                        <i class="fas fa-apple-alt"></i>
+                        <h3>Vitaminas</h3>
+                        <p>Suplementação diária</p>
+                    </a>
+                    <a href="medicamentos.html?categoria=controlados" class="category-card">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                        <h3>Controlados</h3>
+                        <p>Medicamentos especiais</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="services-section">
+                <h2>Nossos Serviços</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-truck"></i>
+                        <h3>Entrega Rápida</h3>
+                        <p>Entregamos em toda a cidade</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-headset"></i>
+                        <h3>Atendimento 24h</h3>
+                        <p>Suporte sempre disponível</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Compra Segura</h3>
+                        <p>Pagamento protegido</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-percentage"></i>
+                        <h3>Melhor Preço</h3>
+                        <p>Preços competitivos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPRA SEGURA -->
+        <div class="container" style="margin-top:1.5rem;">
+            <h2><i class="fas fa-shield-alt"></i> Compra Segura</h2>
+
+            <div style="background:#fff; padding:1rem; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.06); max-width:900px;">
+                <h3>Status do Pedido</h3>
+                <ul>
+                    <li>📝 Pedido confirmado - 20/09</li>
+                    <li>💳 Pagamento aprovado - 20/09</li>
+                    <li>🏭 Em processamento - 21/09</li>
+                    <li>🚚 Em transporte - 22/09</li>
+                </ul>
+
+                <h3 style="margin-top:1rem;">Política de Estorno</h3>
+                <p>Se você não ficou satisfeito com a compra, é possível solicitar estorno em até <strong>7 dias úteis</strong> após o recebimento.</p>
+                <ol>
+                    <li>Abra uma solicitação pelo e-mail suporte@farmaciadigital.com ou pelo nosso chat.</li>
+                    <li>Informe número do pedido e motivo.</li>
+                    <li>Depois de aprovado, o valor será estornado pelo mesmo método de pagamento em até 10 dias úteis.</li>
+                </ol>
+
+                <p style="color:#666;">Observação: Para compras com cartão, o tempo de estorno pode variar conforme a administradora do cartão.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+            <div style="max-width: 1200px; margin: 0 auto; padding: 0 1rem;">
+            <p>&copy; 2025 Farmácia Digital. Todos os direitos reservados.</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                Farmácia Digital - CNPJ: 00.000.000/0001-00<br>
+                Autorização de Funcionamento: 1.23.456-7
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modais e carrinho -->
+    <div id="login-modal" class="modal"><div class="modal-content"><button class="modal-close" onclick="toggleLogin()">&times;</button><h2 style="margin-bottom: 1.5rem;">Entrar</h2><form onsubmit="fazerLogin(event)"><div class="form-group"><label for="login-email">E-mail:</label><input type="email" id="login-email" required></div><div class="form-group"><label for="login-senha">Senha:</label><input type="password" id="login-senha" required></div><button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Entrar</button></form></div></div>
+
+    <div id="mini-carrinho" class="mini-carrinho"><div class="mini-carrinho-header"><h3>Seu Carrinho</h3></div><div class="mini-carrinho-lista" id="lista-carrinho"></div><div class="mini-carrinho-footer"><p id="total-carrinho">Total: R$ 0,00</p><button class="btn" onclick="togglePaymentModal()">Finalizar Compra</button></div></div>
+
+    <div id="payment-modal" class="payment-modal"> <!-- ... --> </div>
+
+    <div id="mensagem" class="mensagem"></div>
+</body>
+</html>
